@@ -1,0 +1,83 @@
+---
+import type { Lang } from '../data/content';
+import { site, instagramUrl } from '../data/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = site[lang];
+---
+<section class="contact" id="contact">
+  <div class="container contact__inner">
+    <p class="eyebrow">{t.contactEyebrow}</p>
+    <h2 class="contact__heading" data-contact-reveal>{t.contactHeading}</h2>
+    <p class="contact__body" data-contact-reveal>{t.contactBody}</p>
+    <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary contact__cta" id="contact-cta" data-contact-reveal>
+      {t.contactCta}
+    </a>
+  </div>
+</section>
+
+<script>
+  import { animate, stagger } from 'motion';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const section = document.querySelector('.contact');
+
+  if (section) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const els = section.querySelectorAll('[data-contact-reveal]');
+            animate(
+              els,
+              { opacity: [0, 1], y: [reduceMotion ? 6 : 20, 0] },
+              { delay: stagger(reduceMotion ? 0.02 : 0.1), duration: reduceMotion ? 0.25 : 0.65, easing: [0.16, 1, 0.3, 1] }
+            );
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.3 }
+    );
+    io.observe(section);
+  }
+
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const cta = document.getElementById('contact-cta');
+  if (cta && isFinePointer && !reduceMotion) {
+    cta.addEventListener('mousemove', (e) => {
+      const rect = cta.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) * 0.35;
+      const y = (e.clientY - rect.top - rect.height / 2) * 0.35;
+      animate(cta, { x, y }, { duration: 0.3, easing: 'ease-out' });
+    });
+    cta.addEventListener('mouseleave', () => {
+      animate(cta, { x: 0, y: 0 }, { duration: 0.4, easing: [0.16, 1, 0.3, 1] });
+    });
+  }
+</script>
+
+<style>
+  .contact {
+    padding-block: clamp(5rem, 14vh, 8rem);
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .contact__inner {
+    max-width: 46ch;
+  }
+  .contact__heading {
+    font-size: var(--size-heading);
+    margin-block: 0.75rem 1.25rem;
+  }
+  .contact__body {
+    opacity: 0.75;
+    margin-block-end: 2rem;
+  }
+  .contact__cta {
+    display: inline-flex;
+  }
+</style>

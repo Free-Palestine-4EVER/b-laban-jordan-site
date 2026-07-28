@@ -1,0 +1,158 @@
+{
+  "source": "instagram",
+  "name": "B Laban Jordan",
+  "nameAr": "‎B.Labanjordan- بـ لبن الأردن‎",
+  "category": null,
+  "categoryAr": null,
+  "phoneLocal": null,
+  "phoneIntl": null,
+  "whatsappNumber": null,
+  "email": null,
+  "address": null,
+  "addressAr": null,
+  "plusCode": null,
+  "lat": null,
+  "lng": null,
+  "hoursRaw": [],
+  "rating": null,
+  "reviewCount": null,
+  "reviews": [],
+  "photos": [
+    "photos/post-01.jpg",
+    "photos/post-02.jpg",
+    "photos/post-03.jpg",
+    "photos/post-04.jpg",
+    "photos/post-05.jpg",
+    "photos/post-06.jpg",
+    "photos/post-07.jpg",
+    "photos/post-08.jpg",
+    "photos/post-09.jpg",
+    "photos/post-10.jpg",
+    "photos/post-11.jpg",
+    "photos/post-12.jpg"
+  ],
+  "menuOrServices": [],
+  "instagram": "https://www.instagram.com/b.laban.jordan/",
+  "facebook": null,
+  "website": null,
+  "placeId": null,
+  "mapsUrl": null,
+  "reviewUrl": null,
+  "username": "b.laban.jordan",
+  "bio": null,
+  "bioAr": null,
+  "followers": 586000,
+  "postCount": 1198,
+  "isVerified": false,
+  "profileImage": "photos/profile.jpg",
+  "posts": [
+    {
+      "image": "photos/post-01.jpg",
+      "caption": null,
+      "altText": "Video by B.Labanjordan- بـ لبن الأردن on July 28, 2026. May be an image of pancake, crumpet and text.",
+      "likes": null,
+      "isVideo": false,
+      "permalink": null
+    },
+    {
+      "image": "photos/post-02.jpg",
+      "caption": null,
+      "altText": "Photo by B.Labanjordan- بـ لبن الأردن on July 27, 2026. May be an image of ‎text that says '‎توقعو افتتاح ال فرعناال 8 وين بعمان ี- L .L B.LABAN‎'‎.",
+      "likes": null,
+      "isVideo": false,
+      "permalink": null
+    },
+    {
+      "image": "photos/post-03.jpg",
+      "caption": null,
+      "altText": "Video by B.Labanjordan- بـ لبن الأردن on July 27, 2026. May be an image of display case and text.",
+      "likes": null,
+      "isVideo": false,
+      "permalink": null
+    },
+    {
+      "image": "photos/post-04.jpg",
+      "caption": null,
+      "altText": "Photo by B.Labanjordan- بـ لبن الأردن on July 26, 2026.",
+      "likes": null,
+      "isVideo": false,
+      "permalink": null
+    },
+    {
+      "image": "photos/post-05.jpg",
+      "caption": null,
+      "altText": "Video by B.Labanjordan- بـ لبن الأردن on July 25, 2026. May be an image of gelato, wafer and text.",
+      "likes": null,
+      "isVideo": false,
+      "permalink": null
+    },
+    {
+      "image": "photos/post-06.jpg",
+      "caption": null,
+      "altText": "Video by B.Labanjordan- بـ لبن الأردن on July 24, 2026. May be an image of fudge and text.",
+      "likes": null,
+      "isVideo": false,
+      "permalink": null
+    },
+    {
+      "image": "photos/post-07.jpg",
+      "caption": null,
+      "altText": "Video by B.Labanjordan- بـ لبن الأردن on July 23, 2026. May be an image of gelato, fruit cocktail, mango and text.",
+      "likes": null,
+      "isVideo": false,
+      "permalink": null
+    },
+    {
+      "image": "photos/post-08.jpg",
+      "caption": null,
+      "altText": "Video by B.Labanjordan- بـ لبن الأردن on July 22, 2026. May be an image of ice cream, bread, wafer, mango and text.",
+      "likes": null,
+      "isVideo": false,
+      "permalink": null
+    },
+    {
+      "image": "photos/post-09.jpg",
+      "caption": null,
+      "altText": "Photo by B.Labanjordan- بـ لبن الأردن on July 21, 2026.",
+      "likes": null,
+      "isVideo": false,
+      "permalink": null
+    },
+    {
+      "image": "photos/post-10.jpg",
+      "caption": null,
+      "altText": "Video by B.Labanjordan- بـ لبن الأردن on July 20, 2026. May be an image of ice cream, mango and text.",
+      "likes": null,
+      "isVideo": false,
+      "permalink": null
+    },
+    {
+      "image": "photos/post-11.jpg",
+      "caption": null,
+      "altText": "Video by B.Labanjordan- بـ لبن الأردن on July 19, 2026. May be an image of ‎car and ‎text that says '‎طبب ديبلة بلم B.LABAN B.LABAN الأان iW→ B-LABAN عروض الصيف وصلت ل خصم %40‎'‎‎.",
+      "likes": null,
+      "isVideo": false,
+      "permalink": null
+    },
+    {
+      "image": "photos/post-12.jpg",
+      "caption": null,
+      "altText": "Video by B.Labanjordan- بـ لبن الأردن on July 18, 2026. May be an image of gelato, drink, wafer and text that says 'in I.LAB - B.LABAN I LABAN A'.",
+      "likes": null,
+      "isVideo": false,
+      "permalink": null
+    }
+  ],
+  "missingFields": [
+    "category",
+    "phone",
+    "address",
+    "bio",
+    "rating",
+    "reviewCount",
+    "reviews",
+    "hours",
+    "coordinates"
+  ],
+  "postCaptions": []
+}

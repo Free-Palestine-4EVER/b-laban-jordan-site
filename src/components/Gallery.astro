@@ -1,0 +1,256 @@
+---
+import { Image } from 'astro:assets';
+import { feed } from '../data/photos';
+import type { Lang } from '../data/content';
+import { site, instagramUrl, followers } from '../data/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = site[lang];
+const sizes = ['is-tall', 'is-short', 'is-tall', 'is-medium'];
+---
+<section class="gallery" id="gallery">
+  <div class="gallery__viewport">
+    <div class="container gallery__intro">
+      <p class="eyebrow">{t.galleryEyebrow}</p>
+      <h2 class="gallery__heading">{t.galleryHeading}</h2>
+    </div>
+
+    <div class="gallery__track" id="gallery-track">
+      {feed.map((post, i) => (
+        <button
+          class={`gallery__tile ${sizes[i % sizes.length]}`}
+          data-index={i}
+          aria-label={lang === 'ar' ? 'افتح الصورة' : 'Open photo'}
+        >
+          <Image
+            src={post.image}
+            alt={post.alt[lang]}
+            width={500}
+            height={650}
+            loading="lazy"
+            format="webp"
+            class="gallery__tile-img"
+          />
+        </button>
+      ))}
+
+      <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="gallery__cta-tile">
+        <span class="gallery__cta-count">{followers.toLocaleString()}+</span>
+        <span>{t.galleryFollowers}</span>
+        <span class="btn btn-primary gallery__cta-btn">{t.galleryCta}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="gallery__lightbox" id="lightbox" hidden>
+    <button class="gallery__lightbox-close" id="lightbox-close" aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}>&times;</button>
+    <button class="gallery__lightbox-nav gallery__lightbox-prev" id="lightbox-prev" aria-label={lang === 'ar' ? 'السابق' : 'Previous'}>&larr;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <button class="gallery__lightbox-nav gallery__lightbox-next" id="lightbox-next" aria-label={lang === 'ar' ? 'التالي' : 'Next'}>&rarr;</button>
+  </div>
+</section>
+
+<script define:vars={{ images: feed.map((p) => p.image.src), alts: feed.map((p) => p.alt[lang]) }}>
+  const track = document.getElementById('gallery-track');
+  const section = document.querySelector('.gallery');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  import('motion').then(({ animate, scroll, stagger }) => {
+    if (track && section && !reduceMotion) {
+      const isRtl = document.documentElement.dir === 'rtl';
+      scroll(
+        (progress) => {
+          const distance = Math.max(track.scrollWidth - track.parentElement.clientWidth, 0);
+          const x = isRtl ? distance * progress : -distance * progress;
+          track.style.transform = `translateX(${x}px)`;
+        },
+        { target: section, offset: ['start start', 'end end'] }
+      );
+    }
+
+    const tiles = document.querySelectorAll('.gallery__tile, .gallery__cta-tile');
+    const gio = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            animate(
+              tiles,
+              { opacity: [0, 1], y: [reduceMotion ? 4 : 18, 0] },
+              { delay: stagger(reduceMotion ? 0.02 : 0.06), duration: reduceMotion ? 0.2 : 0.6, easing: [0.16, 1, 0.3, 1] }
+            );
+            gio.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.1 }
+    );
+    if (track) gio.observe(track);
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  let currentIndex = 0;
+
+  function openLightbox(i) {
+    currentIndex = i;
+    lightboxImg.src = images[i];
+    lightboxImg.alt = alts[i];
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function showDelta(delta) {
+    currentIndex = (currentIndex + delta + images.length) % images.length;
+    lightboxImg.src = images[currentIndex];
+    lightboxImg.alt = alts[currentIndex];
+  }
+
+  document.querySelectorAll('.gallery__tile').forEach((tile) => {
+    tile.addEventListener('click', () => openLightbox(Number(tile.dataset.index)));
+  });
+  document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
+  document.getElementById('lightbox-prev')?.addEventListener('click', () => showDelta(-1));
+  document.getElementById('lightbox-next')?.addEventListener('click', () => showDelta(1));
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (lightbox?.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') showDelta(1);
+    if (e.key === 'ArrowLeft') showDelta(-1);
+  });
+</script>
+
+<style>
+  .gallery {
+    position: relative;
+    height: 320vh;
+    background: var(--surface);
+  }
+  .gallery__viewport {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .gallery__intro {
+    flex-shrink: 0;
+  }
+  .gallery__heading {
+    font-size: var(--size-heading);
+    max-width: 24ch;
+    margin-block-start: 0.75rem;
+  }
+  .gallery__track {
+    display: flex;
+    gap: 1.25rem;
+    padding-inline: 3rem;
+    will-change: transform;
+  }
+  .gallery__tile {
+    position: relative;
+    flex-shrink: 0;
+    width: clamp(180px, 22vw, 260px);
+    border-radius: 1rem;
+    overflow: hidden;
+    padding: 0;
+    opacity: 0;
+  }
+  .gallery__tile.is-tall {
+    aspect-ratio: 3 / 4.4;
+  }
+  .gallery__tile.is-short {
+    aspect-ratio: 3 / 3.4;
+    align-self: center;
+  }
+  .gallery__tile.is-medium {
+    aspect-ratio: 3 / 3.8;
+    align-self: flex-end;
+  }
+  .gallery__tile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .gallery__tile:hover .gallery__tile-img {
+    transform: scale(1.06);
+  }
+  .gallery__cta-tile {
+    flex-shrink: 0;
+    width: clamp(220px, 26vw, 320px);
+    border-radius: 1rem;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 2rem;
+    opacity: 0;
+  }
+  .gallery__cta-count {
+    font-size: 2.25rem;
+    font-weight: 800;
+    font-family: var(--font-en-display);
+  }
+  .gallery__cta-btn {
+    margin-block-start: 1rem;
+    background: #fff;
+    color: var(--accent);
+  }
+
+  .gallery__lightbox {
+    position: fixed;
+    inset: 0;
+    background: color-mix(in srgb, var(--ink) 92%, transparent);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .gallery__lightbox img {
+    max-width: min(92vw, 640px);
+    max-height: 85vh;
+    border-radius: 0.75rem;
+    object-fit: contain;
+  }
+  .gallery__lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    inset-inline-end: 1.5rem;
+    color: #fff;
+    font-size: 2rem;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .gallery__lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+    font-size: 1.75rem;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .gallery__lightbox-prev {
+    inset-inline-start: 1rem;
+  }
+  .gallery__lightbox-next {
+    inset-inline-end: 1rem;
+  }
+</style>

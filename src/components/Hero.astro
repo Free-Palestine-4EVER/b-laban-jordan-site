@@ -1,0 +1,202 @@
+---
+import { Image } from 'astro:assets';
+import { photos } from '../data/photos';
+import type { Lang } from '../data/content';
+import { site } from '../data/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = site[lang];
+---
+<section class="hero">
+  <div class="hero__media">
+    <Image
+      src={photos.post12}
+      alt={lang === 'ar'
+        ? 'لبن أبيض يُسكب فوق قاعدة كنافة داخل كوب يحمل شعار B.LABAN'
+        : 'White laban being poured over a knafeh base inside a cup printed with the B.LABAN logo'}
+      width={1200}
+      height={1500}
+      loading="eager"
+      format="webp"
+      class="hero__img"
+      id="hero-img"
+    />
+    <div class="hero__scrim"></div>
+    <div class="hero__grain"></div>
+  </div>
+
+  <div class="container hero__content">
+    <div class="hero__headline-block">
+      <p class="eyebrow hero__eyebrow" data-reveal>{t.eyebrow}</p>
+      <h1 class="hero__headline">
+        <span class="hero__headline-thin" data-reveal>{t.heroHeadlineThin}</span>
+        <span class="hero__headline-bold" data-reveal>{t.heroHeadlineBold}</span>
+      </h1>
+    </div>
+    <div class="hero__bottom">
+      <p class="hero__sub" data-reveal>{t.heroSub}</p>
+      <div class="hero__cta-row" data-reveal>
+        <a href="#offering" class="btn btn-primary" id="hero-cta">{t.heroCta}</a>
+        <a href="#gallery" class="btn btn-secondary hero__cta-secondary">{t.heroCtaSecondary}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { animate, stagger, scroll } from 'motion';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const heroImg = document.getElementById('hero-img');
+  if (heroImg) {
+    const kbDur = reduceMotion ? 8 : 32;
+    animate(heroImg, { transform: ['scale(1)', 'scale(1.08)'] }, { duration: kbDur, easing: 'linear' });
+  }
+
+  const revealEls = document.querySelectorAll('.hero [data-reveal]');
+  animate(
+    revealEls,
+    { opacity: [0, 1], y: [reduceMotion ? 6 : 22, 0] },
+    { delay: stagger(reduceMotion ? 0.03 : 0.11), duration: reduceMotion ? 0.25 : 0.85, easing: [0.16, 1, 0.3, 1] }
+  );
+
+  const heroSection = document.querySelector('.hero');
+  const heroContent = document.querySelector('.hero__content');
+  if (heroSection && heroContent && !reduceMotion) {
+    scroll(animate(heroContent, { opacity: [1, 0.2], y: [0, -40] }, { easing: 'linear' }), {
+      target: heroSection,
+      offset: ['start start', 'end start'],
+    });
+  }
+
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const cta = document.getElementById('hero-cta');
+  if (cta && isFinePointer && !reduceMotion) {
+    cta.addEventListener('mousemove', (e) => {
+      const rect = cta.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) * 0.3;
+      const y = (e.clientY - rect.top - rect.height / 2) * 0.3;
+      animate(cta, { x, y }, { duration: 0.3, easing: 'ease-out' });
+    });
+    cta.addEventListener('mouseleave', () => {
+      animate(cta, { x: 0, y: 0 }, { duration: 0.4, easing: [0.16, 1, 0.3, 1] });
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    color: #fff;
+  }
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    will-change: transform;
+  }
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--accent) 55%, transparent) 0%, color-mix(in srgb, var(--ink) 55%, transparent) 55%, color-mix(in srgb, var(--ink) 88%, transparent) 100%);
+    mix-blend-mode: multiply;
+  }
+  .hero__grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(6rem, 14vh, 9rem) clamp(3rem, 8vh, 5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  .hero__eyebrow {
+    color: #fff;
+    opacity: 0.9;
+  }
+  .hero__headline {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--size-display);
+    max-width: 16ch;
+  }
+  .hero__headline-thin {
+    font-weight: 300;
+    font-family: var(--font-en-display);
+    opacity: 0.85;
+  }
+  html[lang='ar'] .hero__headline-thin {
+    font-family: var(--font-ar-display);
+    font-weight: 400;
+  }
+  .hero__headline-bold {
+    font-weight: 800;
+  }
+  html[lang='ar'] .hero__headline-bold {
+    font-family: var(--font-ar-display);
+    font-weight: 900;
+  }
+  .hero__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 40ch;
+    align-self: flex-start;
+    inset-inline-end: 0;
+  }
+  html[dir='rtl'] .hero__bottom {
+    align-self: flex-end;
+  }
+  .hero__sub {
+    font-size: var(--size-subheading);
+    opacity: 0.92;
+  }
+  .hero__cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .hero__cta-secondary {
+    color: #fff;
+    border-color: color-mix(in srgb, #fff 40%, transparent);
+  }
+  #hero-cta {
+    display: inline-flex;
+  }
+
+  @media (min-width: 860px) {
+    .hero__content {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+    .hero__headline-block {
+      flex: 1.3;
+    }
+    .hero__bottom {
+      flex: 1;
+    }
+  }
+</style>

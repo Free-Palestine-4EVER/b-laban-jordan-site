@@ -1,0 +1,138 @@
+---
+import type { Lang } from '../data/content';
+import { site, followers } from '../data/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = site[lang];
+---
+<section class="trust">
+  <div class="container">
+    <p class="eyebrow">{t.trustEyebrow}</p>
+    <h2 class="trust__sentence">
+      {t.trustHeadingPrefix}
+      <span class="trust__number" id="follower-count" data-target={followers}>0</span>
+      {t.trustHeadingSuffix}
+    </h2>
+
+    <ul class="trust__lines">
+      {t.trustLines.map((line, i) => (
+        <li class="trust__line">
+          <span class="trust__line-index">{String(i + 1).padStart(2, '0')}</span>
+          <p>{line}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { animate } from 'motion';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counterEl = document.getElementById('follower-count');
+
+  if (counterEl) {
+    const target = Number(counterEl.dataset.target || '0');
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const counter = { value: 0 };
+            animate(counter, { value: target }, {
+              duration: reduceMotion ? 0.2 : 1.8,
+              easing: [0.16, 1, 0.3, 1],
+              onUpdate: (latest) => {
+                counterEl.textContent = Math.round(latest).toLocaleString() + '+';
+              },
+            });
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.5 }
+    );
+    io.observe(counterEl);
+  }
+
+  const lines = document.querySelectorAll('.trust__line');
+  if (lines.length) {
+    const io2 = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            import('motion').then(({ animate: a, stagger }) => {
+              a(lines, { opacity: [0, 1], y: [reduceMotion ? 4 : 16, 0] }, {
+                delay: stagger(reduceMotion ? 0.02 : 0.1),
+                duration: reduceMotion ? 0.2 : 0.6,
+                easing: [0.16, 1, 0.3, 1],
+              });
+            });
+            io2.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.2 }
+    );
+    io2.observe(document.querySelector('.trust__lines'));
+  }
+</script>
+
+<style>
+  .trust {
+    padding-block: clamp(4rem, 10vh, 7rem);
+    background: var(--accent);
+    color: #fff;
+  }
+  .trust__sentence {
+    font-size: var(--size-heading);
+    max-width: 22ch;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .trust__number {
+    display: inline-block;
+    font-size: 1.15em;
+    font-weight: 900;
+    color: var(--accent-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .trust__lines {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .trust__line {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    opacity: 0;
+    padding-block: 1.25rem;
+    border-block-start: 1px solid color-mix(in srgb, #fff 20%, transparent);
+  }
+  .trust__line-index {
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0.6;
+    font-variant-numeric: tabular-nums;
+  }
+  .trust__line p {
+    font-size: var(--size-body);
+    opacity: 0.95;
+    max-width: 50ch;
+  }
+
+  @media (min-width: 700px) {
+    .trust__lines {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .trust__line {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+</style>

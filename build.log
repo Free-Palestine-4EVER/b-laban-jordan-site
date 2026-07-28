@@ -1,0 +1,52 @@
+[2026-07-28T18:13:27.250Z] Instagram link detected — extracting profile data from https://www.instagram.com/b.laban.jordan/
+[2026-07-28T18:13:27.892Z] Loading Instagram profile @b.laban.jordan...
+[2026-07-28T18:13:35.132Z] Captured listing-before.png (the profile as it looks today — for the pitch kit's before/after image).
+[2026-07-28T18:13:36.125Z] Public profile endpoint unavailable (400) — falling back to reading the rendered page.
+[2026-07-28T18:13:36.135Z] Downloading up to 12 feed photo(s)...
+[2026-07-28T18:13:38.156Z] Downloaded 12 photo(s) from @b.laban.jordan's feed.
+[2026-07-28T18:13:38.157Z] Instagram extraction complete: B Laban Jordan (@b.laban.jordan) — 12 photo(s), 0 caption(s), 586000 followers.
+[2026-07-28T18:13:38.238Z] Extraction complete: B Laban Jordan (uncategorized)
+[2026-07-28T18:13:38.240Z] Writing design brief via claude -p...
+[2026-07-28T18:13:38.240Z] --- claude -p: write brief (cwd=/Users/hideyourkids/Desktop/dev/Tools & AI/gmb-factory/sites/b-laban-jordan) ---
+[2026-07-28T18:16:54.021Z] Design brief written to `./brief.md`. Key calls I made:
+[2026-07-28T18:16:54.022Z] - **Hero**: post-12.jpg (the laban pour shot) — the only clean, text-free, branded photo in the set.
+[2026-07-28T18:16:54.022Z] - **Contact section flagged as a real constraint**: phone, WhatsApp, email, and address are all null — Instagram DM is the *only* working contact channel, so I explicitly ruled out fabricating a phone/WhatsApp CTA.
+[2026-07-28T18:16:54.022Z] - **Palette sampled from real photos**: brand cobalt blue from the logo cup/uniforms, mango orange from the topping — not a generic "dessert shop" cliché.
+[2026-07-28T18:16:54.022Z] - **One real price** (3.5 JD) appears baked into three photo pixels and is used verbatim; the "40% off" graphics were excluded as stale, time-bound promo claims.
+[2026-07-28T18:16:54.022Z] - Location and review/social-proof sections are omitted per the Instagram-source rules (no address, no reviews), with the Instagram feed marquee serving as the mandatory replacement social-proof section.
+[2026-07-28T18:16:54.022Z] Stopping here as instructed — brief is done, no site build started.
+[2026-07-28T18:16:54.571Z] --- claude -p: write brief exited with code 0 ---
+[2026-07-28T18:16:54.579Z] Brief written.
+[2026-07-28T18:16:54.582Z] Building site via claude -p (this can take a while)...
+[2026-07-28T18:16:54.583Z] --- claude -p: build site (cwd=/Users/hideyourkids/Desktop/dev/Tools & AI/gmb-factory/sites/b-laban-jordan) ---
+[2026-07-28T18:27:14.642Z] The B Laban Jordan site is built and verified end to end:
+[2026-07-28T18:27:14.644Z] - **Astro static site**, correct `site`/`base` config for `Free-Palestine-4EVER.github.io/b-laban-jordan-site/`, builds clean to `./dist/` with `en/index.html`, `ar/index.html`, `sitemap.xml`, `og.png` (1200×630, branded, generated at build time via `prebuild`).
+[2026-07-28T18:27:14.644Z] - **Bilingual** (Arabic default, native Ammani copy — not translated), true RTL with logical properties, localStorage-persisted lang toggle.
+[2026-07-28T18:27:14.645Z] - **Hero**: full-bleed post-12.jpg (the branded, text-free laban-pour shot, re-verified pixel-by-pixel), duotone scrim, Ken Burns drift, staggered kinetic-type entrance, magnetic CTA, scroll-fade parallax.
+[2026-07-28T18:27:14.645Z] - **About**: real branch-expansion narrative from the brief, asymmetric photo split with post-06 (no logo-as-hero-image).
+[2026-07-28T18:27:14.645Z] - **Offering (mandatory)**: bento grid, the one real 3.5 JD item plus 7 category-standard generic items, no invented prices, staggered reveal + hover lift.
+[2026-07-28T18:27:14.645Z] - **Trust**: 586,000-follower count-up woven into a real sentence (no stat-card template), plus a craft-pride list.
+[2026-07-28T18:27:14.645Z] - **Gallery (signature moment)**: all 12 real feed photos in a scroll-scrubbed marquee with a working lightbox, "Follow on Instagram" CTA.
+[2026-07-28T18:27:14.645Z] - **Contact/Footer**: Instagram DM only — no fabricated phone/WhatsApp, since both are genuinely null in facts.json.
+[2026-07-28T18:27:14.646Z] - **JSON-LD** valid, no `aggregateRating`/`geo`/hours (all structurally absent per Instagram source), OG/Twitter meta correct, no rate-us page (reviewUrl is null).
+[2026-07-28T18:27:14.646Z] - Verified: no bad base-path hrefs in built `dist/`, no `tel:`/`wa.me` links (correctly absent), motion API usage checked against the installed package's actual exports.
+[2026-07-28T18:27:14.646Z] One thing worth a quick look yourself before pitching: the site currently isn't pushed/deployed anywhere (no repo, no GitHub Pages) — that's a separate step (`lib/ship.js` in the main tool) I didn't run since it wasn't asked for here.
+[2026-07-28T18:27:15.005Z] --- claude -p: build site exited with code 0 ---
+[2026-07-28T18:27:15.006Z] Site built at /Users/hideyourkids/Desktop/dev/Tools & AI/gmb-factory/sites/b-laban-jordan/dist
+[2026-07-28T18:27:15.021Z] Running Playwright QA pass...
+[2026-07-28T18:27:15.024Z] QA static server listening on http://127.0.0.1:60596
+[2026-07-28T18:27:15.025Z] Discovered routes to test: /, /ar/, /en/
+[2026-07-28T18:27:17.392Z] Testing / @ mobile (chromium)...
+[2026-07-28T18:27:18.391Z] Testing / @ desktop (chromium)...
+[2026-07-28T18:27:19.490Z] Testing /ar/ @ mobile (chromium)...
+[2026-07-28T18:27:20.237Z] Testing /ar/ @ desktop (chromium)...
+[2026-07-28T18:27:21.313Z] Testing /en/ @ mobile (chromium)...
+[2026-07-28T18:27:22.025Z] Testing /en/ @ desktop (chromium)...
+[2026-07-28T18:27:23.048Z] Testing / @ mobile (webkit)...
+[2026-07-28T18:27:24.221Z] QA finished: 7 screenshot(s), 7 console error(s), 0 broken link(s), 1 issue(s).
+[2026-07-28T18:27:24.224Z] QA found issues: 1 issue(s) logged.
+[2026-07-28T18:27:24.226Z] Shipping: git + GitHub repo + Pages...
+[2026-07-28T18:27:24.226Z] Ship: checking gh CLI authentication...
+[2026-07-28T18:27:24.895Z] Ship: gh auth OK.
+[2026-07-28T18:27:24.895Z] Ship: target repo Free-Palestine-4EVER/b-laban-jordan-site
+[2026-07-28T18:27:24.895Z] Ship: git init...

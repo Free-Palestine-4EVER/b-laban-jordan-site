@@ -1,0 +1,196 @@
+---
+import { Image } from 'astro:assets';
+import { photos } from '../data/photos';
+import type { Lang } from '../data/content';
+import { site } from '../data/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = site[lang];
+const [real, ...generic] = t.offerings;
+---
+<section class="offering" id="offering">
+  <div class="container">
+    <p class="eyebrow">{t.offeringEyebrow}</p>
+    <h2 class="offering__heading">{t.offeringHeading}</h2>
+
+    <div class="offering__grid" id="offering-grid">
+      <article class="offering__tile offering__tile--feature">
+        <Image
+          src={photos.post05}
+          alt={lang === 'ar'
+            ? 'يد بقفاز تضيف سكوب آيسكريم فانيلا فوق كوب حلا مغطى بالشوكولا'
+            : 'Gloved hands scooping vanilla ice cream onto a chocolate-drizzled dessert cup'}
+          width={800}
+          height={1000}
+          loading="lazy"
+          format="webp"
+          class="offering__tile-img"
+        />
+        <div class="offering__tile-scrim"></div>
+        <div class="offering__tile-copy">
+          <span class="offering__price">{real.price}</span>
+          <h3>{real.title}</h3>
+          <p>{real.desc}</p>
+        </div>
+      </article>
+
+      <article class="offering__tile offering__tile--photo">
+        <Image
+          src={photos.post07}
+          alt={lang === 'ar'
+            ? 'يد بقفاز تضع حلا الشوكولا داخل واجهة العرض بجانب الفراولة وأكواب المانجو'
+            : 'Gloved hand placing a chocolate dessert into a display case beside strawberries and mango cups'}
+          width={700}
+          height={500}
+          loading="lazy"
+          format="webp"
+          class="offering__tile-img"
+        />
+        <div class="offering__tile-scrim"></div>
+        <div class="offering__tile-copy">
+          <h3>{generic[0].title}</h3>
+          <p>{generic[0].desc}</p>
+        </div>
+      </article>
+
+      {generic.slice(1).map((item) => (
+        <article class="offering__tile offering__tile--text">
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+        </article>
+      ))}
+    </div>
+
+    <p class="offering__note">{t.offeringNote}</p>
+  </div>
+</section>
+
+<script>
+  import { animate, stagger } from 'motion';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const grid = document.getElementById('offering-grid');
+
+  if (grid) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const tiles = grid.querySelectorAll('.offering__tile');
+            animate(
+              tiles,
+              { opacity: [0, 1], y: [reduceMotion ? 6 : 26, 0], scale: [reduceMotion ? 1 : 0.97, 1] },
+              { delay: stagger(reduceMotion ? 0.02 : 0.07), duration: reduceMotion ? 0.25 : 0.6, easing: [0.16, 1, 0.3, 1] }
+            );
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(grid);
+
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (isFinePointer) {
+      grid.querySelectorAll('.offering__tile').forEach((tile) => {
+        tile.addEventListener('mouseenter', () => {
+          animate(tile, { scale: 1.02 }, { duration: 0.35, easing: [0.16, 1, 0.3, 1] });
+        });
+        tile.addEventListener('mouseleave', () => {
+          animate(tile, { scale: 1 }, { duration: 0.35, easing: [0.16, 1, 0.3, 1] });
+        });
+      });
+    }
+  }
+</script>
+
+<style>
+  .offering {
+    padding-block: clamp(4rem, 10vh, 7rem);
+    background: var(--bg);
+  }
+  .offering__heading {
+    font-size: var(--size-heading);
+    max-width: 20ch;
+    margin-block: 0.75rem 2.5rem;
+  }
+  .offering__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-auto-rows: 160px;
+    gap: 1rem;
+  }
+  .offering__tile {
+    position: relative;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: var(--surface);
+    opacity: 0;
+  }
+  .offering__tile--feature {
+    grid-column: span 2;
+    grid-row: span 2;
+    color: #fff;
+  }
+  .offering__tile--photo {
+    grid-row: span 2;
+    color: #fff;
+  }
+  .offering__tile-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .offering__tile-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--ink) 85%, transparent) 100%);
+  }
+  .offering__tile-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .offering__tile--text h3 {
+    font-size: 1.1rem;
+  }
+  .offering__tile--feature h3,
+  .offering__tile--photo h3 {
+    font-size: 1.3rem;
+  }
+  .offering__tile p {
+    font-size: 0.92rem;
+    opacity: 0.85;
+  }
+  .offering__price {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1;
+    font-family: var(--font-en-display);
+  }
+  html[lang='ar'] .offering__price {
+    font-family: var(--font-ar-display);
+  }
+  .offering__note {
+    margin-block-start: 2rem;
+    font-size: var(--size-meta);
+    opacity: 0.7;
+  }
+
+  @media (min-width: 700px) {
+    .offering__grid {
+      grid-auto-rows: 140px;
+    }
+  }
+</style>
